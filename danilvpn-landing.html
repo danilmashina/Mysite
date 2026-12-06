@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>danilVPN — быстрый и спокойный VPN для iPhone</title>
-<meta name="description" content="danilVPN: собственные серверы, протокол AmneziaWG, 30+ локаций. Одна подписка Pro.">
+<meta name="description" content="danilVPN — удобный способ подключаться к интернету через приложение для iPhone.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -74,6 +74,7 @@ summary::after{content:"+";color:var(--sky);font-size:24px;transition:.3s}detail
 .dl a:hover{border-color:#34406b;transform:translateY(-4px);box-shadow:0 20px 50px -20px var(--ind)}
 .dl svg{width:30px;flex:none;stroke:var(--sky);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dl small{display:block;color:var(--mut);font-size:13px;line-height:1.2}.dl b{font-size:17px}
+.install-guide{max-width:760px;margin:20px auto 0;padding:20px 24px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px}.install-guide summary{font-size:16px}.install-guide ol{margin:16px 0 0;padding-left:22px;color:var(--mut);display:grid;gap:8px}.install-guide p{margin-top:12px;color:var(--mut)}
 @media(max-width:860px){.dl{grid-template-columns:1fr 1fr}}
 .faq{max-width:760px;margin-top:40px}
 .end{margin:40px 0 80px;text-align:center;padding:80px 24px;border-radius:40px;border:1px solid #2a3560;background:radial-gradient(60% 120% at 50% 0,rgba(91,100,255,.3),transparent),var(--navy)}
@@ -94,9 +95,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <section class="hero"><div class="wrap">
 <div>
 <h1>VPN, который <span>просто работает</span></h1>
-<p class="lead">Свои серверы, протокол AmneziaWG и аккуратное приложение для iPhone. Нажали кнопку — вы онлайн.</p>
-<div class="cta"><a class="btn pri" href="#price">Подключить Pro</a><a class="btn" href="#download">Скачать приложение</a></div>
-<div class="mini"><div><b>30+</b>локаций</div><div><b>1 тап</b>до подключения</div><div><b>3</b>режима экрана</div></div>
+<p class="lead">Выберите подходящий режим и подключайтесь к нужным сайтам и приложениям. Если качество соединения изменится, попробуйте другой режим.</p>
+<div class="cta"><a class="btn pri" href="#download">Скачать приложение</a><a class="btn" href="#price">Посмотреть тариф</a></div>
+<div class="mini"><div><b>30+</b>локаций в Classic</div><div><b>3</b>режима подключения</div><div><b>1 аккаунт</b>для всех платформ</div></div>
 </div>
 <div class="globe"><canvas id="g" width="1000" height="1000"></canvas>
 <button class="power" id="pw" aria-label="Демо подключения"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span id="pt">Подключить</span></span></button>
@@ -109,11 +110,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <h2>Меньше настроек, больше интернета</h2>
 <p>Всё, что нужно для спокойной работы в сети, без лишних экранов.</p>
 <div class="grid">
-<div class="card w rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Автовыбор самой быстрой локации</h3><p>Приложение замеряет пинг и подключает к ближайшему серверу. Или выберите страну сами.</p><div class="bar"><span>Германия 159 мс</span><span>Нидерланды</span><span>Сингапур</span><span>США</span></div></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>AmneziaWG</h3><p>Протокол на базе WireGuard: быстрый и устойчивый к блокировкам.</p></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div><h3>Три режима: Classic, Flow, Neo</h3><p>Выберите вид главного экрана под своё настроение.</p></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Скорость и трафик</h3><p>Измерьте скорость и следите за трафиком в одном месте.</p></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Свои серверы</h3><p>Инфраструктура под контролем автора, без перепродажи чужих мощностей.</p></div>
+<div class="card w rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Автовыбор локации</h3><p>Выберите страну самостоятельно или доверьте приложению поиск локации с небольшой задержкой.</p><div class="bar"><span>🇩🇪 Германия</span><span>🇳🇱 Нидерланды</span><span>🇸🇬 Сингапур</span><span>🇺🇸 США</span><span>🇸🇪 Швеция</span><span>🇦🇺 Австралия</span><span>и другие</span></div></div>
+<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Подключение в несколько шагов</h3><p>Установите приложение, войдите в аккаунт и нажмите кнопку подключения.</p></div>
+<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div><h3>Три режима: Classic, Flow, Neo</h3><p>Выберите подходящий режим. Если соединение работает медленно, отключите VPN и попробуйте другой.</p></div>
+<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Скорость и трафик</h3><p>Проверяйте скорость соединения и расход трафика прямо в приложении.</p></div>
+<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Один аккаунт для устройств</h3><p>Входите в danilVPN под одной учётной записью на разных платформах.</p></div>
 </div></div></section>
 
 <section class="sec" id="app"><div class="wrap" style="text-align:center">
@@ -129,35 +130,41 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <h2 style="margin:auto">Скачайте на своё устройство</h2>
 <p style="margin:16px auto 0">Одна подписка Pro работает на всех платформах.</p>
 <div class="dl">
-<a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>Скачать для</small><b>Windows</b></span></a>
-<a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span><small>Скачать для</small><b>macOS</b></span></a>
-<a href="#"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5.5h2"/></svg><span><small>Скачать для</small><b>iPhone</b></span></a>
-<a href="#"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 19h2"/></svg><span><small>Скачать для</small><b>Android</b></span></a>
-</div></div></section>
+<a href="#" class="platform" data-platform="Windows"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>Скачать для</small><b>Windows</b></span></a>
+<a href="https://github.com/danilmashina/danilvpn-downloads/releases/download/v2.0.1/danilVPN-2.0.1-flow-9-notarized.dmg" class="platform" data-platform="macOS"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span><small>Скачать для</small><b>macOS</b></span></a>
+<a href="#" class="platform" data-platform="iPhone"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5.5h2"/></svg><span><small>Через TestFlight</small><b>iPhone</b></span></a>
+<a href="#" class="platform" data-platform="Android"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 19h2"/></svg><span><small>Скачать для</small><b>Android</b></span></a>
+</div>
+<p id="platform-status" role="status" aria-live="polite" style="min-height:1.6em;margin-top:18px;color:var(--mut)"></p>
+<details class="install-guide"><summary>Как установить на iPhone?</summary><p>Для установки тестовой версии потребуется приглашение в TestFlight.</p><ol><li>Получите приглашение в TestFlight.</li><li>Установите TestFlight из App Store, если его ещё нет.</li><li>Откройте приглашение на iPhone и установите danilVPN.</li><li>Запустите приложение и войдите в аккаунт.</li></ol></details>
+</div></section>
 
 <section class="sec" id="price"><div class="wrap" style="text-align:center">
 <h2 style="margin:auto">Один тариф. Всё включено</h2>
 <p style="margin:16px auto 0">Без скрытых платежей и лимитов по локациям.</p>
 <div class="price"><div class="plan rv"><div style="text-align:left">
-<h3>Pro</h3><div class="amt">150 ₽<small> / месяц</small></div><small style="color:var(--mut)">Отмена в любой момент</small>
+<h3>Pro</h3><div class="amt">150 ₽<small> / месяц</small></div><small style="color:var(--mut)">Подписка активируется после регистрации и оплаты внутри приложения.</small>
 <ul><li>Classic: 30+ локаций</li><li>Автовыбор по минимальному пингу</li><li>Flow: 1 локация</li><li>Neo: 3 локации</li><li>Измерение скорости и статистика трафика</li></ul>
-<a class="btn pri" href="#">Оформить Pro</a></div></div></div>
+<a class="btn pri" href="#download">Скачать приложение</a></div></div></div>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap"><h2>Частые вопросы</h2>
 <div class="faq">
-<details><summary>На каких устройствах работает?</summary><p>Сейчас приложение доступно для iPhone. Остальные платформы в планах.</p></details>
-<details><summary>Какие локации доступны?</summary><p>Более 30 стран, включая Германию, Нидерланды, Великобританию, США и Сингапур. Список растёт.</p></details>
-<details><summary>Как оплатить?</summary><p>Подписка Pro оформляется в приложении или на этой странице. Отменить её можно в любой момент.</p></details>
-<details><summary>Что делать, если не подключается?</summary><p>Смените локацию или выберите автовыбор. Если не помогло, напишите в поддержку.</p></details>
+<details><summary>На каких устройствах работает?</summary><p>Сборки danilVPN доступны для Windows, macOS, iPhone и Android. Выберите свою платформу в разделе загрузки, установите приложение и войдите в аккаунт.</p></details>
+<details><summary>Какие режимы подключения доступны?</summary><p><strong>Classic</strong> включает более 30 локаций и позволяет выбрать подходящий вариант подключения: HTTP/1.1, HTTP/2 или HTTP/3. Можно сравнить их у себя и оставить тот, который работает лучше.<br><strong>Flow</strong> использует протокол VLESS и одну локацию.<br><strong>Neo</strong> предлагает три локации.</p></details>
+<details><summary>Как подключить подписку?</summary><p>Установите приложение на Windows, macOS, iPhone или Android, зарегистрируйтесь и оформите danilVPN Pro внутри приложения. После оплаты подписка станет активной в вашей учётной записи.</p></details>
+<details><summary>Как установить приложение на iPhone?</summary><p>Для установки тестовой версии потребуется приглашение в TestFlight. Инструкция находится в разделе <a href="#download">скачивания</a>.</p></details>
+<details><summary>Можно ли использовать один аккаунт на разных устройствах?</summary><p>Да, один аккаунт подходит для всех поддерживаемых платформ.</p></details>
+<details><summary>Что делать, если VPN не подключается?</summary><p>Попробуйте сменить режим или локацию и подключиться снова. Если проблема остаётся, обратитесь в поддержку.</p></details>
 </div></div></section>
 
-<div class="wrap"><div class="end rv"><h2>Подключитесь за минуту</h2><a class="btn pri" href="#price">Получить Pro</a></div></div>
+<div class="wrap"><div class="end rv"><h2>Готовы подключиться?</h2><p style="color:var(--mut);margin:0 auto 28px">Скачайте danilVPN для своего устройства и войдите в аккаунт.</p><a class="btn pri" href="#download">Выбрать платформу</a></div></div>
 <footer><div class="wrap"><span>© 2026 danilVPN</span><span><a href="#">Поддержка</a> &nbsp; <a href="#">Политика конфиденциальности</a></span></div></footer>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
+document.querySelectorAll('.platform[href="#"]').forEach(p=>p.addEventListener('click',e=>{e.preventDefault();const name=p.dataset.platform;$('#platform-status').textContent=name==='iPhone'?'Ссылка на приглашение в TestFlight появится здесь. Инструкция по установке — ниже.':`Ссылка для ${name} появится здесь.`}));
 const C=["🇦🇺 Австралия","🇦🇹 Австрия","🇦🇷 Аргентина","🇧🇪 Бельгия","🇧🇬 Болгария","🇧🇷 Бразилия","🇬🇧 Великобритания","🇬🇭 Гана","🇩🇪 Германия","🇳🇱 Нидерланды","🇸🇬 Сингапур","🇺🇸 США"];
 $('#mq').innerHTML=[...C,...C].map(c=>`<span>${c}</span>`).join('');
 // globe
