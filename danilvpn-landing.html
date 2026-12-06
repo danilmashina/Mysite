@@ -43,7 +43,7 @@ h1 span{background:linear-gradient(100deg,var(--sky),var(--ind) 70%);-webkit-bac
 .power svg{width:34%;margin:0 auto 6px;display:block}
 .ping{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:#0b1535;color:var(--sky);font-weight:700;font-size:14px;opacity:0;transition:.4s}
 .power.on~.ping{opacity:1}
-.demo-note{position:absolute;left:0;right:0;bottom:-22px;text-align:center;color:var(--mut);font-size:12px;pointer-events:none}
+.preview-note{position:absolute;left:0;right:0;bottom:-22px;text-align:center;color:var(--mut);font-size:12px;pointer-events:none}
 .mode-note{display:block;color:var(--mut);font-size:13px;margin-top:18px}
 .mode-label{font-size:13px;font-weight:700;color:var(--sky);letter-spacing:.08em;text-transform:uppercase;margin-top:18px}
 .mode-card ul{margin:18px 0 0;padding-left:20px;display:grid;gap:7px;color:var(--tx)}
@@ -53,7 +53,7 @@ h1 span{background:linear-gradient(100deg,var(--sky),var(--ind) 70%);-webkit-bac
 .marq div{display:flex;gap:46px;width:max-content;animation:mq 40s linear infinite;color:var(--mut);font-weight:700;white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 .sec{padding:90px 0}.sec h2{font-size:clamp(28px,4vw,46px);max-width:640px}.sec>.wrap>p{color:var(--mut);max-width:520px;margin-top:16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}.card.w{grid-column:span 2}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;overflow:hidden;transition:transform .3s,border-color .3s;min-width:0}
 .card::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x,50%) var(--y,0),rgba(91,140,255,.16),transparent 70%);opacity:0;transition:.3s}
 .card:hover{border-color:#34406b}.card:hover::after{opacity:1}
@@ -85,9 +85,9 @@ summary::after{content:"+";color:var(--sky);font-size:24px;transition:.3s}detail
 .end{margin:40px 0 80px;text-align:center;padding:80px 24px;border-radius:40px;border:1px solid #2a3560;background:radial-gradient(60% 120% at 50% 0,rgba(91,100,255,.3),transparent),var(--navy)}
 .end h2{margin:0 auto 28px;max-width:600px;font-size:clamp(28px,4vw,44px)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;position:relative;z-index:1}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-links{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}.footer-links a:hover,#privacy a:hover{color:var(--sky)}#privacy{scroll-margin-top:90px}#privacy a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.footer-links{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}.footer-links a:hover,#privacy a:hover{color:var(--sky)}#privacy{scroll-margin-top:90px}#privacy a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}.privacy-copy p{max-width:none;line-height:1.65}.privacy-copy p strong{color:var(--tx)}
 .rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}nav ul{display:none}.grid{grid-template-columns:1fr}.card{padding:20px}.shots{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;gap:14px}.ph{flex:0 0 min(260px,72vw);max-width:260px;scroll-snap-align:center}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}nav ul{display:none}.grid{grid-template-columns:1fr}.card.w{grid-column:span 1}.card{padding:20px}.shots{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;gap:14px}.ph{flex:0 0 min(260px,72vw);max-width:260px;scroll-snap-align:center}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -103,11 +103,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <h1>Твой интернет.<br><span>Твои правила.</span></h1>
 <p class="lead">Danix — VPN на каждый день. Подключайтесь одним нажатием, выбирайте подходящий режим и управляйте соединением без сложных настроек. Новый Turbo на iPhone сам распределяет трафик и помогает восстановить связь при смене сети.</p>
 <div class="cta"><a class="btn pri" href="#download">Скачать Danix</a><a class="btn" href="#features">Возможности</a></div>
-<div class="mini"><div><b>Turbo</b>умный маршрут на iOS</div><div><b>Global</b>выбор подключения</div><div><b>1 аккаунт</b>для разных устройств</div></div>
+<div class="mini"><div><b>Turbo</b>умный маршрут</div><div><b>Global</b>выбор подключения</div><div><b>1 аккаунт</b>для разных устройств</div></div>
 </div>
 <div class="globe"><canvas id="g" width="1000" height="1000"></canvas>
-<button class="power" id="pw" aria-label="Демо подключения"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span id="pt">Подключить</span></span></button>
-<span class="ping" id="pg">159 мс · демо</span><span class="demo-note">Демонстрация интерфейса · не подключает VPN</span></div>
+<button class="power" id="pw" aria-label="Предпросмотр подключения" aria-pressed="false" aria-describedby="connection-preview"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span id="pt">Подключить</span></span></button>
+<span class="ping" id="pg">50 мс</span><span class="preview-note" id="connection-preview">Предпросмотр интерфейса · показатели условные</span></div>
 </div></section>
 
 <div class="marq"><div id="mq"></div></div>
@@ -116,12 +116,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <h2>Меньше настроек, больше интернета</h2>
 <p>Выберите удобный способ подключения. Danix объединяет автоматизацию и ручное управление в одном понятном интерфейсе.</p>
 <div class="grid">
-<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="mode-label">Умный маршрут</div><h3>Turbo</h3><p>Danix автоматически выбирает маршрут. Никаких лишних настроек.</p><ul><li>Безлимитный трафик</li><li>Переключение Wi-Fi и мобильной сети</li><li>Автовосстановление соединения</li></ul><span class="mode-note">Доступен на iPhone. Версия Turbo для Android — в разработке.</span></div>
-<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><div class="mode-label">Больше контроля</div><h3>Global</h3><p>Выбирайте подключение самостоятельно — в зависимости от своих задач.</p><ul><li>Classic — выбор локации</li><li>Flow — готовый маршрут</li><li>Neo — на поддерживаемых версиях</li></ul><span class="mode-note">На iPhone — Classic и Flow. На Android также сохраняется Neo.</span></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 12-2l2 3M4 15l2 3a7 7 0 0 0 12-2"/></svg></div><h3>Умное восстановление</h3><p>Turbo на iPhone проверяет соединение и пытается восстановить его после сетевых сбоев.</p></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Скорость и трафик</h3><p>Следите за скоростью, задержкой и статистикой трафика там, где эти показатели доступны.</p></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Выбор локации в Classic</h3><p>Выберите страну или воспользуйтесь автовыбором по задержке, если он доступен.</p><div class="bar"><span>🇩🇪 Германия</span><span>🇳🇱 Нидерланды</span><span>🇺🇸 США</span><span>и другие</span></div></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="2"/><path d="M7 18h5m-2-4v4"/><rect x="17" y="8" width="5" height="12" rx="1"/></svg></div><h3>Один аккаунт</h3><p>Используйте свою учётную запись Danix на поддерживаемых устройствах.</p></div>
+<div class="card w rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Автовыбор локации</h3><p>В режиме Classic выберите страну самостоятельно или доверьте приложению поиск доступной локации с небольшой задержкой.</p><div class="bar"><span>🇩🇪 Германия</span><span>🇳🇱 Нидерланды</span><span>🇸🇬 Сингапур</span><span>🇺🇸 США</span><span>🇸🇪 Швеция</span><span>🇦🇺 Австралия</span><span>и другие</span></div></div>
+<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Скорость и трафик</h3><p>Проверяйте скорость соединения, задержку и расход трафика прямо в приложении.</p></div>
+<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="mode-label">Умный маршрут</div><h3>Turbo</h3><p>Автоматический выбор маршрута без лишних настроек.</p><ul><li>Безлимитный трафик</li><li>Переключение Wi-Fi и мобильной сети</li><li>Автовосстановление соединения</li></ul><span class="mode-note">Доступен на iPhone; Android — в разработке.</span></div>
+<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><div class="mode-label">Больше контроля</div><h3>Global</h3><p>Выбирайте подходящий способ подключения.</p><ul><li>Classic — выбор локации</li><li>Flow — готовый маршрут</li><li>Neo — на поддерживаемых версиях</li></ul><span class="mode-note">Набор режимов зависит от платформы.</span></div>
+<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="2"/><path d="M7 18h5m-2-4v4"/><rect x="17" y="8" width="5" height="12" rx="1"/></svg></div><h3>Один аккаунт</h3><p>Одна учётная запись Danix для всех поддерживаемых устройств.</p></div>
 </div></div></section>
 
 <section class="sec" id="app"><div class="wrap" style="text-align:center">
@@ -165,12 +164,21 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <details><summary>Как установить Danix на iPhone?</summary><p>Для тестовой версии понадобится приглашение в TestFlight. Инструкция находится в разделе <a href="#download">скачивания</a>.</p></details>
 <details><summary>Можно ли использовать один аккаунт на разных устройствах?</summary><p>Да, учётная запись Danix предназначена для поддерживаемых платформ. Набор режимов и функций может различаться.</p></details>
 <details><summary>Что делать, если интернет перестал работать?</summary><p>В Turbo попробуйте кнопку «Обновить маршрут», если автоматическое восстановление не помогло. В Global можно отключиться, выбрать другой доступный режим или локацию и подключиться снова. Если проблема остаётся, обратитесь в поддержку.</p></details>
-<details id="privacy"><summary>Вопросы о конфиденциальности и данных</summary><p>Если у вас есть вопросы о данных вашей учётной записи, их обработке или удалении, напишите разработчику на <a href="mailto:goblen16@mail.ru?subject=Danix%20Privacy">электронную почту</a>. По техническим вопросам можно обратиться в <a href="https://t.me/Danilmashina" target="_blank" rel="noopener noreferrer">Telegram</a>. Не отправляйте в переписке пароли, коды доступа или конфигурации с ключами.</p></details>
+<details id="privacy"><summary>Политика конфиденциальности</summary>
+<div class="privacy-copy">
+<p><strong>1. Общие положения</strong></p><p>Danix — приложение для управления VPN-подключением. Здесь описано, какие сведения могут обрабатываться при использовании приложения, для чего они необходимы и как обратиться по вопросам персональных данных.</p>
+<p><strong>2. Учётная запись и подписка</strong></p><p>Для регистрации и входа используются электронная почта и данные авторизации. Для проверки доступа к функциям Pro обрабатываются идентификатор учётной записи, статус подписки и срок её действия. При оплате могут обрабатываться сведения о платеже; обработка платёжных реквизитов регулируется также условиями платёжного сервиса.</p>
+<p><strong>3. Работа приложения</strong></p><p>Для установления и восстановления соединения приложение и используемые сетевые сервисы могут обрабатывать технические данные подключения, включая IP-адрес, параметры сети, сведения о состоянии соединения и диагностические ошибки. Объём обработки зависит от платформы, режима и используемого сервиса.</p>
+<p><strong>4. Цели обработки и сторонние сервисы</strong></p><p>Данные необходимы для входа в аккаунт, управления подпиской, работы подключения, диагностики ошибок и обеспечения безопасности. Для этих задач могут использоваться сторонние сервисы авторизации, оплаты и сетевой инфраструктуры. Их собственные условия обработки данных также могут применяться.</p>
+<p><strong>5. Хранение и безопасность</strong></p><p>Срок хранения зависит от назначения данных, настроек используемых сервисов и применимых требований. Не передавайте другим лицам пароль, коды доступа или конфигурации с ключами. Абсолютная безопасность передачи данных через интернет не гарантируется.</p>
+<p><strong>6. Управление данными</strong></p><p>По вопросам доступа к персональным данным, их исправления или удаления учётной записи можно обратиться к разработчику по адресу <a href="mailto:goblen16@mail.ru?subject=Danix%20Privacy">goblen16@mail.ru</a>. При обращении не отправляйте пароль и секретные ключи.</p>
+<p><strong>7. Изменения</strong></p><p>Информация об обработке данных может обновляться вместе с развитием приложения. Актуальная редакция размещается на этой странице.</p>
+</div></details>
 <details><summary>Гарантирована ли одинаковая скорость на всех сетях?</summary><p>Нет. Скорость, задержка и доступность соединения зависят от сети, устройства и выбранного режима. В приложении можно проверить текущие показатели.</p></details>
 </div></div></section>
 
 <div class="wrap"><div class="end rv"><h2>Готовы подключиться?</h2><p style="color:var(--mut);margin:0 auto 28px">Выберите своё устройство, установите Danix и войдите в аккаунт.</p><a class="btn pri" href="#download">Выбрать платформу</a></div></div>
-<footer><div class="wrap"><span>© 2026 Danix</span><span class="footer-links"><a href="https://t.me/Danilmashina" target="_blank" rel="noopener noreferrer">Поддержка в Telegram</a><a href="mailto:goblen16@mail.ru?subject=Danix%20Support">Написать нам</a><a href="#privacy" id="privacy-link">Конфиденциальность</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Danix</span><span class="footer-links"><a href="#privacy" id="privacy-link">Политика конфиденциальности</a></span></div></footer>
 
 <script>
 (()=>{
@@ -197,7 +205,7 @@ function draw(){x.clearRect(0,0,1000,1000);
  x.fillStyle=e;x.beginPath();x.arc(500,500,R*1.06,0,7);x.fill();
  rot+=.006;requestAnimationFrame(draw)}draw();
 // demo connect
-const pw=$('#pw'),pt=$('#pt');pw.onclick=()=>{const on=pw.classList.toggle('on');pt.textContent=on?'Подключено':'Подключить'};
+const pw=$('#pw'),pt=$('#pt');pw.onclick=()=>{const on=pw.classList.toggle('on');pw.setAttribute('aria-pressed',String(on));pt.textContent=on?'Подключено':'Подключить'};
 // glow follows cursor
 const gl=$('#glow');addEventListener('pointermove',e=>{gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px'});
 // card spotlight
