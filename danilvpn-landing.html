@@ -85,6 +85,7 @@ summary::after{content:"+";color:var(--sky);font-size:24px;transition:.3s}detail
 .end{margin:40px 0 80px;text-align:center;padding:80px 24px;border-radius:40px;border:1px solid #2a3560;background:radial-gradient(60% 120% at 50% 0,rgba(91,100,255,.3),transparent),var(--navy)}
 .end h2{margin:0 auto 28px;max-width:600px;font-size:clamp(28px,4vw,44px)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;position:relative;z-index:1}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-links{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}.footer-links a:hover,#privacy a:hover{color:var(--sky)}#privacy{scroll-margin-top:90px}#privacy a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 .rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}nav ul{display:none}.grid{grid-template-columns:1fr}.card{padding:20px}.shots{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;gap:14px}.ph{flex:0 0 min(260px,72vw);max-width:260px;scroll-snap-align:center}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
@@ -164,15 +165,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <details><summary>Как установить Danix на iPhone?</summary><p>Для тестовой версии понадобится приглашение в TestFlight. Инструкция находится в разделе <a href="#download">скачивания</a>.</p></details>
 <details><summary>Можно ли использовать один аккаунт на разных устройствах?</summary><p>Да, учётная запись Danix предназначена для поддерживаемых платформ. Набор режимов и функций может различаться.</p></details>
 <details><summary>Что делать, если интернет перестал работать?</summary><p>В Turbo попробуйте кнопку «Обновить маршрут», если автоматическое восстановление не помогло. В Global можно отключиться, выбрать другой доступный режим или локацию и подключиться снова. Если проблема остаётся, обратитесь в поддержку.</p></details>
+<details id="privacy"><summary>Вопросы о конфиденциальности и данных</summary><p>Если у вас есть вопросы о данных вашей учётной записи, их обработке или удалении, напишите разработчику на <a href="mailto:goblen16@mail.ru?subject=Danix%20Privacy">электронную почту</a>. По техническим вопросам можно обратиться в <a href="https://t.me/Danilmashina" target="_blank" rel="noopener noreferrer">Telegram</a>. Не отправляйте в переписке пароли, коды доступа или конфигурации с ключами.</p></details>
 <details><summary>Гарантирована ли одинаковая скорость на всех сетях?</summary><p>Нет. Скорость, задержка и доступность соединения зависят от сети, устройства и выбранного режима. В приложении можно проверить текущие показатели.</p></details>
 </div></div></section>
 
 <div class="wrap"><div class="end rv"><h2>Готовы подключиться?</h2><p style="color:var(--mut);margin:0 auto 28px">Выберите своё устройство, установите Danix и войдите в аккаунт.</p><a class="btn pri" href="#download">Выбрать платформу</a></div></div>
-<footer><div class="wrap"><span>© 2026 Danix</span><span><span>Поддержка и политика конфиденциальности — ссылки готовятся</span></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Danix</span><span class="footer-links"><a href="https://t.me/Danilmashina" target="_blank" rel="noopener noreferrer">Поддержка в Telegram</a><a href="mailto:goblen16@mail.ru?subject=Danix%20Support">Написать нам</a><a href="#privacy" id="privacy-link">Конфиденциальность</a></span></div></footer>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
+$("#privacy-link").addEventListener("click",()=>{$("#privacy").open=true});
+if(location.hash==="#privacy")$("#privacy").open=true;
+addEventListener("hashchange",()=>{if(location.hash==="#privacy")$("#privacy").open=true});
 document.querySelectorAll('.platform[href="#"]').forEach(p=>p.addEventListener('click',e=>{e.preventDefault();const name=p.dataset.platform;$('#platform-status').textContent=name==='iPhone'?'Ссылка на приглашение в TestFlight появится здесь. Инструкция по установке — ниже.':`Ссылка для ${name} появится здесь.`}));
 const C=["🇦🇺 Австралия","🇦🇹 Австрия","🇦🇷 Аргентина","🇧🇪 Бельгия","🇧🇬 Болгария","🇧🇷 Бразилия","🇬🇧 Великобритания","🇬🇭 Гана","🇩🇪 Германия","🇳🇱 Нидерланды","🇸🇬 Сингапур","🇺🇸 США"];
 $('#mq').innerHTML=[...C,...C].map(c=>`<span>${c}</span>`).join('');
