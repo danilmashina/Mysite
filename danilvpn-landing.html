@@ -46,27 +46,25 @@ h1 span{background:linear-gradient(100deg,var(--sky),var(--ind) 70%);-webkit-bac
 .demo-note{position:absolute;left:0;right:0;bottom:-22px;text-align:center;color:var(--mut);font-size:12px;pointer-events:none}
 .mode-note{display:block;color:var(--mut);font-size:13px;margin-top:18px}
 .mode-label{font-size:13px;font-weight:700;color:var(--sky);letter-spacing:.08em;text-transform:uppercase;margin-top:18px}
-.mode-card h3{margin-top:8px;font-size:26px}
 .mode-card ul{margin:18px 0 0;padding-left:20px;display:grid;gap:7px;color:var(--tx)}
-.mode-card{grid-column:span 6}
-@media(max-width:860px){.hero .globe{margin-bottom:26px}.mini{gap:16px;flex-wrap:wrap}.mini b{font-size:20px}.mode-card{grid-column:span 12}}
+@media(max-width:860px){.hero .globe{margin-bottom:26px}.mini{gap:16px;flex-wrap:wrap}.mini b{font-size:20px}.grid{grid-template-columns:1fr}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .marq{border-block:1px solid var(--line);margin:50px 0;overflow:hidden;padding:18px 0;position:relative;z-index:1;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marq div{display:flex;gap:46px;width:max-content;animation:mq 40s linear infinite;color:var(--mut);font-weight:700;white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 .sec{padding:90px 0}.sec h2{font-size:clamp(28px,4vw,46px);max-width:640px}.sec>.wrap>p{color:var(--mut);max-width:520px;margin-top:16px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:50px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;overflow:hidden;transition:transform .3s,border-color .3s;grid-column:span 4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;overflow:hidden;transition:transform .3s,border-color .3s;min-width:0}
 .card::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x,50%) var(--y,0),rgba(91,140,255,.16),transparent 70%);opacity:0;transition:.3s}
 .card:hover{border-color:#34406b}.card:hover::after{opacity:1}
-.card.w{grid-column:span 8}.card h3{font-size:20px;margin:18px 0 10px}.card p{color:var(--mut)}
+.card h3{font-size:20px;margin:14px 0 8px;line-height:1.25}.card p{color:var(--mut);font-size:15px;line-height:1.55}.card.mode-card h3{font-size:24px;margin-top:6px}.mode-label{margin-top:14px}.mode-card ul{margin-top:14px;gap:6px;font-size:15px;line-height:1.5}.mode-note{margin-top:14px;line-height:1.5}
 .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(91,140,255,.25),rgba(91,79,224,.1));border:1px solid #2a3560}
 .ic svg{width:24px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bar{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}.bar span{padding:6px 14px;border-radius:999px;background:#0b1535;color:var(--sky);font-weight:700;font-size:13px}
-.shots{display:flex;gap:30px;justify-content:center;margin-top:60px;perspective:1400px}
-.ph{width:min(270px,28vw);border-radius:40px;padding:8px;background:linear-gradient(160deg,#2a3150,#0b0e18);box-shadow:0 40px 90px -30px rgba(91,100,255,.45);transition:transform .15s}
-.ph img{width:100%;display:block;border-radius:33px}
-.ph:nth-child(2){margin-top:-30px}.ph:nth-child(1),.ph:nth-child(3){margin-top:30px}
+.shots{display:flex;gap:18px;justify-content:center;align-items:flex-start;margin-top:40px;perspective:1400px}
+.ph{flex:1 1 0;min-width:0;max-width:270px;border-radius:32px;padding:6px;background:linear-gradient(160deg,#2a3150,#0b0e18);box-shadow:0 40px 90px -30px rgba(91,100,255,.45);transition:transform .15s}
+.ph img{width:100%;height:auto;display:block;border-radius:26px}
+
 .price{display:grid;place-items:center;margin-top:50px}
 .plan{position:relative;width:min(480px,100%);border-radius:34px;padding:2px;background:linear-gradient(140deg,var(--sky),var(--ind),transparent 70%)}
 .plan>div{background:#080b17;border-radius:32px;padding:40px}
@@ -88,7 +86,7 @@ summary::after{content:"+";color:var(--sky);font-size:24px;transition:.3s}detail
 .end h2{margin:0 auto 28px;max-width:600px;font-size:clamp(28px,4vw,44px)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;position:relative;z-index:1}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}nav ul{display:none}.card,.card.w{grid-column:span 12}.ph:nth-child(1),.ph:nth-child(3){display:none}.ph{width:min(260px,70vw)}.ph:nth-child(2){margin:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}nav ul{display:none}.grid{grid-template-columns:1fr}.card{padding:20px}.shots{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;gap:14px}.ph{flex:0 0 min(260px,72vw);max-width:260px;scroll-snap-align:center}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -117,12 +115,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <h2>Меньше настроек, больше интернета</h2>
 <p>Выберите удобный способ подключения. Danix объединяет автоматизацию и ручное управление в одном понятном интерфейсе.</p>
 <div class="grid">
-<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="mode-label">Умный маршрут</div><h3>Turbo</h3><p>Для повседневного использования: меньше настроек, больше удобства. Danix автоматически распределяет трафик между доступными маршрутами.</p><ul><li>Безлимитный трафик в режиме Turbo</li><li>Переключение между Wi-Fi и мобильной сетью</li><li>Автоматическое восстановление соединения и обновление маршрута вручную</li></ul><span class="mode-note">Доступен на iPhone. Версия Turbo для Android — в разработке.</span></div>
-<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><div class="mode-label">Больше контроля</div><h3>Global</h3><p>Выбирайте способ подключения и доступную локацию в зависимости от своих задач. Переключайтесь между режимами, если качество связи меняется.</p><div class="bar"><span>Classic</span><span>Flow</span><span>Neo*</span></div><span class="mode-note">На iPhone доступны Classic и Flow. *Neo сохраняется на Android. Набор режимов и стран зависит от платформы и версии приложения.</span></div>
-<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Одно нажатие</h3><p>Войдите в аккаунт, выберите режим и нажмите кнопку подключения. Без лишних экранов.</p></div>
+<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="mode-label">Умный маршрут</div><h3>Turbo</h3><p>Danix автоматически выбирает маршрут. Никаких лишних настроек.</p><ul><li>Безлимитный трафик</li><li>Переключение Wi-Fi и мобильной сети</li><li>Автовосстановление соединения</li></ul><span class="mode-note">Доступен на iPhone. Версия Turbo для Android — в разработке.</span></div>
+<div class="card mode-card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><div class="mode-label">Больше контроля</div><h3>Global</h3><p>Выбирайте подключение самостоятельно — в зависимости от своих задач.</p><ul><li>Classic — выбор локации</li><li>Flow — готовый маршрут</li><li>Neo — на поддерживаемых версиях</li></ul><span class="mode-note">На iPhone — Classic и Flow. На Android также сохраняется Neo.</span></div>
 <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 12-2l2 3M4 15l2 3a7 7 0 0 0 12-2"/></svg></div><h3>Умное восстановление</h3><p>Turbo на iPhone проверяет соединение и пытается восстановить его после сетевых сбоев.</p></div>
 <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Скорость и трафик</h3><p>Следите за скоростью, задержкой и статистикой трафика там, где эти показатели доступны.</p></div>
-<div class="card w rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Выбор локации в Classic</h3><p>Выберите страну самостоятельно или воспользуйтесь автовыбором по задержке, если он доступен в вашей версии.</p><div class="bar"><span>🇩🇪 Германия</span><span>🇳🇱 Нидерланды</span><span>🇸🇬 Сингапур</span><span>🇺🇸 США</span><span>🇸🇪 Швеция</span><span>и другие</span></div><span class="mode-note">Список доступных локаций может меняться.</span></div>
+<div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Выбор локации в Classic</h3><p>Выберите страну или воспользуйтесь автовыбором по задержке, если он доступен.</p><div class="bar"><span>🇩🇪 Германия</span><span>🇳🇱 Нидерланды</span><span>🇺🇸 США</span><span>и другие</span></div></div>
 <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="2"/><path d="M7 18h5m-2-4v4"/><rect x="17" y="8" width="5" height="12" rx="1"/></svg></div><h3>Один аккаунт</h3><p>Используйте свою учётную запись Danix на поддерживаемых устройствах.</p></div>
 </div></div></section>
 
@@ -140,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <p style="margin:16px auto 0">Один аккаунт и подписка Pro для поддерживаемых платформ. Доступность функций зависит от версии приложения.</p>
 <div class="dl">
 <a href="#" class="platform" data-platform="Windows"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>Ссылка готовится</small><b>Windows</b></span></a>
-<a href="https://github.com/danilmashina/danilvpn-downloads/releases/download/v2.0.1/danilVPN-2.0.1-flow-9-notarized.dmg" class="platform" data-platform="macOS"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span><small>Скачать для</small><b>macOS</b></span></a>
+<a href="https://github.com/danilmashina/danilvpn-downloads/releases/download/v2.0.1/danilVPN-2.0.1-flow-9-notarized.dmg" class="platform" data-platform="macOS"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span><small>Скачать DMG</small><b>macOS</b></span></a>
 <a href="#" class="platform" data-platform="iPhone"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5.5h2"/></svg><span><small>Через TestFlight</small><b>iPhone</b></span></a>
 <a href="#" class="platform" data-platform="Android"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 19h2"/></svg><span><small>Ссылка готовится</small><b>Android</b></span></a>
 </div>
@@ -150,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 
 <section class="sec" id="price"><div class="wrap" style="text-align:center">
 <h2 style="margin:auto">Одна подписка. Больше возможностей</h2>
-<p style="margin:16px auto 0">Простой ежемесячный тариф для доступа к доступным режимам Danix.</p>
+<p style="margin:16px auto 0">Простой ежемесячный тариф для доступа к режимам Danix.</p>
 <div class="price"><div class="plan rv"><div style="text-align:left">
 <h3>Pro</h3><div class="amt">150 ₽<small> / месяц</small></div><small style="color:var(--mut)">Подписка активируется после регистрации и оплаты внутри приложения.</small>
 <ul><li>Turbo с безлимитным трафиком на iPhone</li><li>Classic и Flow, а также Neo на поддерживаемых версиях</li><li>Выбор доступных локаций в Classic</li><li>Измерение скорости и статистика трафика</li><li>Один аккаунт для поддерживаемых платформ</li></ul><p class="mode-note" style="margin-bottom:20px">У отдельных режимов могут быть свои условия и лимиты. Для Classic может потребоваться дополнительная регистрация.</p>
