@@ -145,6 +145,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 @media(max-width:860px){.platform-win.is-open{grid-column:1/-1;flex-direction:column;gap:12px}.platform-win.is-open .windows-info{position:static;width:100%;max-width:none}.platform-win.is-open::after{display:none}}
 @media(max-width:400px){#windows-info-toggle{width:25px}.windows-info{padding:15px}.dl .win-download-card>.platform{padding-right:3px}}
 
+
+/* Keep the download action clear without moving the card on hover. */
+.win-download-label{position:relative;display:grid!important;grid-template-columns:1fr;align-items:center;white-space:nowrap;min-width:0}
+.win-download-label>span{grid-area:1/1;transition:opacity .16s ease,color .16s ease}
+.win-label-hover{opacity:0;color:var(--sky);font-weight:700}
+.win-download-card:hover .win-label-idle,.win-download-card:focus-within .win-label-idle{opacity:0}
+.win-download-card:hover .win-label-hover,.win-download-card:focus-within .win-label-hover{opacity:1}
+@media(hover:none){.win-download-label .win-label-idle{opacity:0}.win-download-label .win-label-hover{opacity:1}}
+
 </style>
 </head>
 <body>
@@ -194,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <p style="margin:16px auto 0">Один аккаунт и подписка Pro для поддерживаемых платформ. Доступность функций зависит от версии приложения.</p>
 <div class="dl">
 <div class="platform-win" id="windows-platform">
-<div class="win-download-card"><a href="https://drive.google.com/uc?export=download&amp;id=1IfI2wkogrdT3x-5bvynvrlIvd0N_WsoX" class="platform" data-platform="Windows" aria-label="Скачать Danix 2.0.0 для Windows x64"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>Скачать EXE · x64</small><b>Windows</b></span></a><button type="button" id="windows-info-toggle" aria-expanded="false" aria-controls="windows-info" aria-label="Возможности Windows-версии"><svg class="win-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="win-download-card"><a href="https://drive.google.com/uc?export=download&amp;id=1IfI2wkogrdT3x-5bvynvrlIvd0N_WsoX" class="platform" data-platform="Windows" aria-label="Скачать Danix 2.0.0 для Windows x64"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small class="win-download-label"><span class="win-label-idle">EXE · x64</span><span class="win-label-hover">↓ Скачать</span></small><b>Windows</b></span></a><button type="button" id="windows-info-toggle" aria-expanded="false" aria-controls="windows-info" aria-label="Возможности Windows-версии"><svg class="win-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 <div class="windows-info" id="windows-info" role="region" aria-labelledby="windows-info-title" hidden>
 <div class="win-info-head"><div><span class="win-kicker">Danix для ПК</span><h3 id="windows-info-title">Больше контроля над сетью</h3></div><button type="button" class="win-close" aria-label="Закрыть информацию о Windows">×</button></div>
 <div class="win-mode-tags"><span>VPN (TUN)</span><span>System Proxy</span><span>Local Proxy</span></div>
