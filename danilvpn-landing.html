@@ -134,16 +134,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 .win-download-card:hover,.platform-win.is-open .win-download-card{border-color:#34406b;box-shadow:0 20px 50px -20px var(--ind)}
 .dl .win-download-card>.platform{flex:1;min-width:0;border:0;background:transparent;border-radius:22px 0 0 22px;padding-right:4px;box-shadow:none;transform:none}
 .dl .win-download-card>.platform:hover{color:var(--sky);transform:none;box-shadow:none}
-#windows-info-toggle{flex:none;display:grid;place-items:center;align-self:stretch;width:38px;border:0;background:transparent;border-radius:0 22px 22px 0;color:var(--sky);cursor:pointer;padding:0}
-#windows-info-toggle:hover{background:#172746}
-#windows-info-toggle:focus-visible{outline:2px solid var(--sky);outline-offset:-3px}
+.desktop-info-toggle{flex:none;display:grid;place-items:center;align-self:stretch;width:38px;border:0;background:transparent;border-radius:0 22px 22px 0;color:var(--sky);cursor:pointer;padding:0}
+.desktop-info-toggle:hover{background:#172746}
+.desktop-info-toggle:focus-visible{outline:2px solid var(--sky);outline-offset:-3px}
 .windows-info{padding:18px}
 .win-mode-tags{margin:12px 0}.win-features{gap:9px}
 .win-features a{display:inline;padding:0;border:0;background:none;color:var(--sky);text-decoration:underline;text-underline-offset:2px;font:inherit;border-radius:0;box-shadow:none;transform:none}
 .win-features a:hover{color:var(--tx);box-shadow:none;transform:none}
 .win-requirements{margin-top:12px;padding-top:10px}
 @media(max-width:860px){.platform-win.is-open{grid-column:1/-1;flex-direction:column;gap:12px}.platform-win.is-open .windows-info{position:static;width:100%;max-width:none}.platform-win.is-open::after{display:none}}
-@media(max-width:400px){#windows-info-toggle{width:25px}.windows-info{padding:15px}.dl .win-download-card>.platform{padding-right:3px}}
+@media(max-width:400px){.desktop-info-toggle{width:25px}.windows-info{padding:15px}.dl .win-download-card>.platform{padding-right:3px}}
 
 
 /* Keep the download action clear without moving the card on hover. */
@@ -203,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <p style="margin:16px auto 0">Один аккаунт и подписка Pro для поддерживаемых платформ. Доступность функций зависит от версии приложения.</p>
 <div class="dl">
 <div class="platform-win" id="windows-platform">
-<div class="win-download-card"><a href="https://github.com/danilmashina/Danix-downloads/releases/download/v2.0.1/Danix-2.0.0-Windows-Setup-x64.exe" class="platform" data-platform="Windows" aria-label="Скачать Danix 2.0.0 для Windows x64"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small class="win-download-label"><span class="win-label-idle">EXE · x64</span><span class="win-label-hover">↓ Скачать</span></small><b>Windows</b></span></a><button type="button" id="windows-info-toggle" aria-expanded="false" aria-controls="windows-info" aria-label="Возможности Windows-версии"><svg class="win-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="win-download-card"><a href="https://github.com/danilmashina/Danix-downloads/releases/download/v2.0.1/Danix-2.0.0-Windows-Setup-x64.exe" class="platform" data-platform="Windows" aria-label="Скачать Danix 2.0.0 для Windows x64"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small class="win-download-label"><span class="win-label-idle">EXE · x64</span><span class="win-label-hover">↓ Скачать</span></small><b>Windows</b></span></a><button type="button" class="desktop-info-toggle" id="windows-info-toggle" aria-expanded="false" aria-controls="windows-info" aria-label="Возможности Windows-версии"><svg class="win-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 <div class="windows-info" id="windows-info" role="region" aria-labelledby="windows-info-title" hidden>
 <div class="win-info-head"><div><span class="win-kicker">Danix для ПК</span><h3 id="windows-info-title">Больше контроля над сетью</h3></div><button type="button" class="win-close" aria-label="Закрыть информацию о Windows">×</button></div>
 <div class="win-mode-tags"><span>VPN (TUN)</span><span>System Proxy</span><span>Local Proxy</span></div>
@@ -211,7 +211,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <p class="win-requirements">Для установки компонентов могут понадобиться права администратора. Учитывайте правила и настройки корпоративной сети.</p>
 <div class="win-status"><span class="win-status-dot"></span>Danix 2.0.0 · Windows x64 · 19,8 МБ</div>
 </div></div>
-<a href="https://github.com/danilmashina/Danix-downloads/releases/download/v2.0.1/Danix-2.0.1.dmg" class="platform" data-platform="macOS"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span><small>Скачать DMG</small><b>macOS</b></span></a>
+<div class="platform-win" id="macos-platform">
+<div class="win-download-card"><a href="https://github.com/danilmashina/Danix-downloads/releases/download/v2.0.1/Danix-2.0.1.dmg" class="platform" data-platform="macOS" aria-label="Скачать Danix 2.0.1 для macOS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span><small class="win-download-label"><span class="win-label-idle">DMG</span><span class="win-label-hover">↓ Скачать</span></small><b>macOS</b></span></a><button type="button" class="desktop-info-toggle" id="macos-info-toggle" aria-expanded="false" aria-controls="macos-info" aria-label="Возможности macOS-версии"><svg class="win-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="windows-info" id="macos-info" role="region" aria-labelledby="macos-info-title" hidden>
+<div class="win-info-head"><div><span class="win-kicker">Danix для Mac</span><h3 id="macos-info-title">Удобное подключение и больше контроля</h3></div><button type="button" class="win-close" aria-label="Закрыть информацию о macOS">×</button></div>
+<div class="win-mode-tags"><span>Classic</span><span>Flow</span><span>Neo</span></div>
+<ul class="win-features"><li><strong>Три режима подключения</strong><span>Classic — выбор доступной локации, Flow — готовый маршрут, Neo — дополнительный вариант подключения.</span></li><li><strong>Выбор страны</strong><span>В Classic можно выбрать локацию вручную или воспользоваться автовыбором.</span></li><li><strong>Исключения для сайтов</strong><span>Укажите сайты, которые должны открываться напрямую, без VPN.</span></li><li><strong>Управление соединением</strong><span>Выбирайте подходящий режим и переключайтесь между доступными вариантами подключения.</span></li></ul>
+<div class="win-status"><span class="win-status-dot"></span>Danix 2.0.1 · DMG · 189,2 МБ</div>
+</div></div>
 <a href="#" class="platform" data-platform="iPhone"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5.5h2"/></svg><span><small>Через TestFlight</small><b>iPhone</b></span></a>
 <a href="#" class="platform" data-platform="Android"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 19h2"/></svg><span><small>Ссылка готовится</small><b>Android</b></span></a>
 </div>
@@ -263,21 +270,32 @@ addEventListener("hashchange",()=>{if(location.hash==="#privacy")$("#privacy").o
 document.querySelectorAll('.platform[href="#"]').forEach(p=>p.addEventListener('click',e=>{e.preventDefault();const name=p.dataset.platform;$('#platform-status').textContent=name==='iPhone'?'Ссылка на приглашение в TestFlight появится здесь. Инструкция по установке — ниже.':`Ссылка для ${name} появится здесь.`}));
 // Country flags are inline SVG; no operating-system emoji font is required.
 
-// Windows feature popover: mouse hover, explicit touch/click, keyboard and Escape.
-const winWrap=$('#windows-platform'),winButton=$('#windows-info-toggle'),winPanel=$('#windows-info');
-let winPinned=false;
-function setWindowsInfo(open){
- winPanel.hidden=!open;winButton.setAttribute('aria-expanded',String(open));
- winWrap.classList.toggle('is-open',open);$('#download').classList.toggle('windows-open',open);
+// Shared desktop feature popovers: hover, click, touch, keyboard and Escape.
+const desktopPopovers=[];
+function installDesktopPopover(wrapId,toggleId,panelId){
+ const wrap=document.getElementById(wrapId),button=document.getElementById(toggleId),panel=document.getElementById(panelId);
+ if(!wrap||!button||!panel)return;
+ let pinned=false;
+ const state={wrap,panel,close:()=>{pinned=false;setOpen(false)}};
+ desktopPopovers.push(state);
+ function setOpen(open){
+  if(open)desktopPopovers.forEach(other=>{if(other!==state)other.close()});
+  panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+  wrap.classList.toggle('is-open',open);
+  $('#download').classList.toggle('windows-open',desktopPopovers.some(item=>!item.panel.hidden));
+ }
+ wrap.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse'&&!desktopPopovers.some(other=>other!==state&&other.panel.contains(document.activeElement)))setOpen(true);
+ });
+ wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!panel.contains(document.activeElement))setOpen(false)});
+ button.addEventListener('click',()=>{if(pinned)state.close();else{pinned=true;setOpen(true)}});
+ panel.querySelector('.win-close').addEventListener('click',()=>{state.close();button.focus()});
+ wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))state.close()});
+ document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))state.close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){const restore=wrap.contains(document.activeElement);state.close();if(restore)button.focus()}});
 }
-function closeWindowsInfo(){winPinned=false;setWindowsInfo(false)}
-winWrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')setWindowsInfo(true)});
-winWrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!winPinned&&!winPanel.contains(document.activeElement))setWindowsInfo(false)});
-winButton.addEventListener('click',()=>{if(winPinned){closeWindowsInfo()}else{winPinned=true;setWindowsInfo(true)}});
-winPanel.querySelector('.win-close').addEventListener('click',()=>{closeWindowsInfo();winButton.focus()});
-winWrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!winWrap.contains(e.relatedTarget))closeWindowsInfo()});
-document.addEventListener('pointerdown',e=>{if(!winWrap.contains(e.target))closeWindowsInfo()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!winPanel.hidden){closeWindowsInfo();if(winWrap.contains(document.activeElement))winButton.focus()}});
+installDesktopPopover('windows-platform','windows-info-toggle','windows-info');
+installDesktopPopover('macos-platform','macos-info-toggle','macos-info');
 
 // globe
 const cv=$('#g'),x=cv.getContext('2d'),R=380,P=[];
