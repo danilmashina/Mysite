@@ -107,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 .platform-win.is-open .win-chevron{transform:rotate(180deg)}
 #download.windows-open{z-index:10}
 .platform-win.is-open{z-index:5}
-.windows-info{position:absolute;top:calc(100% + 10px);left:0;width:min(410px,calc(100vw - 48px));max-height:min(540px,76vh);overflow-y:auto;overscroll-behavior:contain;z-index:12;padding:22px;border:1px solid #303c65;border-radius:22px;background:#0e1320;color:var(--tx);text-align:left;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.windows-info{position:absolute;top:calc(100% + 10px);left:0;width:min(460px,calc(100vw - 48px));overflow:visible;z-index:12;padding:22px;border:1px solid #303c65;border-radius:22px;background:#0e1320;color:var(--tx);text-align:left;box-shadow:0 24px 70px rgba(0,0,0,.65)}
 .windows-info[hidden]{display:none}
 .platform-win.is-open::after{content:"";position:absolute;top:100%;left:0;width:100%;height:10px}
 .win-info-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -123,10 +123,27 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 .win-features li>span,.win-requirements{font-size:12px;color:var(--mut);line-height:1.55}
 .win-requirements{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
 .win-status{display:flex;gap:7px;align-items:center;margin-top:12px;color:var(--mut);font-size:12px}
-.win-status-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#c9a46c}
+.win-status-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#3ddc97}
 @media(max-width:1000px){.dl .platform,.platform-win>.platform{padding:17px 14px;gap:9px}.dl b{font-size:16px}.dl small{font-size:12px}.dl .platform>svg:first-child{width:25px}}
 @media(max-width:860px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.dl{gap:10px}.dl .platform,.platform-win>.platform{padding:13px 10px;gap:7px}.dl small{font-size:11px}.dl b{font-size:14px}.dl .platform>svg:first-child{width:22px}.platform-win .win-chevron{width:12px}.windows-info{padding:17px}}
+
+
+/* Download and information are independent actions. No internal scrollbar. */
+.win-download-card{display:flex;align-items:stretch;width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;transition:border-color .25s,box-shadow .25s}
+.win-download-card:hover,.platform-win.is-open .win-download-card{border-color:#34406b;box-shadow:0 20px 50px -20px var(--ind)}
+.dl .win-download-card>.platform{flex:1;min-width:0;border:0;background:transparent;border-radius:22px 0 0 22px;padding-right:4px;box-shadow:none;transform:none}
+.dl .win-download-card>.platform:hover{color:var(--sky);transform:none;box-shadow:none}
+#windows-info-toggle{flex:none;display:grid;place-items:center;align-self:stretch;width:38px;border:0;background:transparent;border-radius:0 22px 22px 0;color:var(--sky);cursor:pointer;padding:0}
+#windows-info-toggle:hover{background:#172746}
+#windows-info-toggle:focus-visible{outline:2px solid var(--sky);outline-offset:-3px}
+.windows-info{padding:18px}
+.win-mode-tags{margin:12px 0}.win-features{gap:9px}
+.win-features a{display:inline;padding:0;border:0;background:none;color:var(--sky);text-decoration:underline;text-underline-offset:2px;font:inherit;border-radius:0;box-shadow:none;transform:none}
+.win-features a:hover{color:var(--tx);box-shadow:none;transform:none}
+.win-requirements{margin-top:12px;padding-top:10px}
+@media(max-width:860px){.platform-win.is-open{grid-column:1/-1;flex-direction:column;gap:12px}.platform-win.is-open .windows-info{position:static;width:100%;max-width:none}.platform-win.is-open::after{display:none}}
+@media(max-width:400px){#windows-info-toggle{width:25px}.windows-info{padding:15px}.dl .win-download-card>.platform{padding-right:3px}}
 
 </style>
 </head>
@@ -177,13 +194,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <p style="margin:16px auto 0">Один аккаунт и подписка Pro для поддерживаемых платформ. Доступность функций зависит от версии приложения.</p>
 <div class="dl">
 <div class="platform-win" id="windows-platform">
-<button type="button" class="platform" id="windows-info-toggle" aria-expanded="false" aria-controls="windows-info" data-platform="Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>Возможности версии</small><b>Windows</b></span><svg class="win-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="win-download-card"><a href="https://drive.google.com/uc?export=download&amp;id=1IfI2wkogrdT3x-5bvynvrlIvd0N_WsoX" class="platform" data-platform="Windows" aria-label="Скачать Danix 2.0.0 для Windows x64"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>Скачать EXE · x64</small><b>Windows</b></span></a><button type="button" id="windows-info-toggle" aria-expanded="false" aria-controls="windows-info" aria-label="Возможности Windows-версии"><svg class="win-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 <div class="windows-info" id="windows-info" role="region" aria-labelledby="windows-info-title" hidden>
 <div class="win-info-head"><div><span class="win-kicker">Danix для ПК</span><h3 id="windows-info-title">Больше контроля над сетью</h3></div><button type="button" class="win-close" aria-label="Закрыть информацию о Windows">×</button></div>
 <div class="win-mode-tags"><span>VPN (TUN)</span><span>System Proxy</span><span>Local Proxy</span></div>
-<ul class="win-features"><li><strong>Три способа подключения</strong><span>VPN для устройства, системный прокси или локальный SOCKS5/HTTP-прокси с настраиваемым портом.</span></li><li><strong>Выбор приложений</strong><span>Направляйте отдельные программы через прокси; в TUN доступны исключения для сайтов и приложений.</span></li><li><strong>Работа с корпоративным VPN</strong><span>Совместная работа с Cisco AnyConnect проверена на одном ПК. Требуются дополнительные сетевые компоненты и разрешение вашей организации.</span></li><li><strong>Гибкие настройки</strong><span>Выбор серверов и аккаунтов, DNS, автозапуск, статистика, тест скорости и локальная веб-панель.</span></li></ul>
-<p class="win-requirements">Для TUN и установки сетевых компонентов могут потребоваться права администратора. Совместимость зависит от настроек Windows и корпоративной сети.</p>
-<div class="win-status"><span class="win-status-dot"></span>Ссылка на установщик готовится</div>
+<ul class="win-features"><li><strong>Три способа подключения</strong><span>VPN для устройства, системный или локальный SOCKS5/HTTP-прокси.</span></li><li><strong>Выбор приложений</strong><span>Маршрутизация отдельных программ и исключения для сайтов в TUN.</span></li><li><strong>Работа с корпоративным VPN</strong><span>Совместная работа с Cisco AnyConnect проверена на одном ПК. Для маршрутизации выбранных программ нужны <a href="https://github.com/wiresock/proxifyre/releases" target="_blank" rel="noopener noreferrer">ProxiFyre</a> и драйвер <a href="https://www.ntkernel.com/windows-packet-filter/download/" target="_blank" rel="noopener noreferrer">Windows Packet Filter</a> (выберите версию для своей системы).</span></li><li><strong>Гибкие настройки</strong><span>Серверы, аккаунты, DNS, автозапуск, тест скорости и веб-панель.</span></li></ul>
+<p class="win-requirements">Для установки компонентов могут понадобиться права администратора. Учитывайте правила и настройки корпоративной сети.</p>
+<div class="win-status"><span class="win-status-dot"></span>Danix 2.0.0 · Windows x64 · 19,8 МБ</div>
 </div></div>
 <a href="https://github.com/danilmashina/Danix-downloads/releases/download/v2.0.1/Danix-2.0.1.dmg" class="platform" data-platform="macOS"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span><small>Скачать DMG</small><b>macOS</b></span></a>
 <a href="#" class="platform" data-platform="iPhone"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5.5h2"/></svg><span><small>Через TestFlight</small><b>iPhone</b></span></a>
